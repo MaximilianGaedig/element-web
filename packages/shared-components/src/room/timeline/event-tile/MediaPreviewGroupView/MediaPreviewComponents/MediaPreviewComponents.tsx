@@ -11,6 +11,7 @@ import classNames from "classnames";
 import { type ImageSize, type MediaPreviewEntryButton } from "../MediaPreviewGroupView";
 import { useI18n } from "../../../../../core/i18n/i18nContext";
 import { LinkedText } from "../../../../../core/utils/LinkedText";
+import { releaseMediaOnUnmount } from "../../../../../core/hooks/releaseMedia";
 
 export function Header({ children }: { children: ReactNode }): JSX.Element {
     return <div className={styles.header}>{children}</div>;
@@ -247,7 +248,7 @@ export function Video({
     // whole file before the user has asked to play it.
     // Uploaded media carries no caption track, but the empty element is still required for a11y.
     const videoElem = (
-        <video src={video} controls preload="metadata">
+        <video ref={releaseMediaOnUnmount} src={video} controls preload="metadata">
             <track kind="captions" />
         </video>
     );

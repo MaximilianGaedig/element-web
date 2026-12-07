@@ -15,6 +15,7 @@ export * from "./core/MemberAvatar/MemberAvatarView.tsx";
 export * from "./core/EmojiPicker";
 export * from "./core/FacePile/FacePileView.tsx";
 export * from "./core/roving";
+export * from "./core/hooks/releaseMedia";
 export * from "./room/composer/Banner";
 export * from "./room/composer/UploadButton";
 export * from "./room/composer/MessageComposerUrlPreview/index.ts";

@@ -165,4 +165,31 @@ describe("VideoBodyView", () => {
         vi.unstubAllGlobals();
         vi.restoreAllMocks();
     });
+
+    // A clip the reader played keeps a media session (MPRIS, Now Playing) while its element holds a source,
+    // even paused and out of the page, titled with the tab's title. Gone from the timeline, it must let go.
+    it("releases the video's player when the tile is removed", () => {
+        const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+        const load = vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
+        const vm = new TestVideoBodyViewModel({
+            state: VideoBodyViewState.READY,
+            videoLabel: "Holiday clip",
+            maxWidth: 320,
+            maxHeight: 180,
+            aspectRatio: "16/9",
+            src: "https://example.org/clip.mp4",
+            controls: true,
+        });
+
+        const { unmount } = render(<VideoBodyView vm={vm} />);
+        const video = screen.getByLabelText("Holiday clip") as HTMLVideoElement;
+        expect(load).not.toHaveBeenCalled();
+
+        unmount();
+
+        expect(pause).toHaveBeenCalled();
+        expect(video).not.toHaveAttribute("src");
+        expect(load).toHaveBeenCalledTimes(1);
+        vi.restoreAllMocks();
+    });
 });
