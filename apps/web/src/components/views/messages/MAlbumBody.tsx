@@ -9,7 +9,7 @@ import React, { type JSX, useCallback, useEffect, useMemo, useReducer, useState 
 import classNames from "classnames";
 import { type MatrixEvent, MatrixEventEvent, MsgType } from "matrix-js-sdk/src/matrix";
 import { PlaySolidIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
-import { HiddenMediaPlaceholder } from "@element-hq/web-shared-components";
+import { HiddenMediaPlaceholder, releaseMediaOnUnmount } from "@element-hq/web-shared-components";
 
 import { type IBodyProps } from "./IBodyProps";
 import { TextualBodyFactory } from "./TextualBodyFactory";
@@ -119,7 +119,14 @@ function AlbumCell({ event, position, total, style, onOpen, onItemContextMenu }:
                 style={style}
                 onContextMenu={(ev) => onItemContextMenu(ev, event)}
             >
-                <video src={videoUrl} controls autoPlay title={name} poster={thumbnail ?? undefined} />
+                <video
+                    ref={releaseMediaOnUnmount}
+                    src={videoUrl}
+                    controls
+                    autoPlay
+                    title={name}
+                    poster={thumbnail ?? undefined}
+                />
             </div>
         );
     }

@@ -8,6 +8,7 @@ Please see LICENSE files in the repository root for full details.
 import React, { type JSX, useCallback, useEffect, useMemo, useState } from "react";
 import { type MatrixEvent, MsgType } from "matrix-js-sdk/src/matrix";
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
+import { releaseMediaOnUnmount } from "@element-hq/web-shared-components";
 
 import ImageView from "./ImageView";
 import { MediaEventHelper } from "../../../utils/MediaEventHelper";
@@ -94,7 +95,7 @@ export default function AlbumLightbox({ items, startIndex, permalinkCreator, onF
                 <AccessibleButton className="mx_AlbumLightbox_close" title={_t("action|close")} onClick={onFinished}>
                     <CloseIcon />
                 </AccessibleButton>
-                <video key={event.getId()} src={url} controls autoPlay />
+                <video key={event.getId()} ref={releaseMediaOnUnmount} src={url} controls autoPlay />
             </div>
         );
     } else if (url) {

@@ -18,6 +18,8 @@ import React, {
 } from "react";
 import classNames from "classnames";
 import { useMergeRefs } from "react-merge-refs";
+
+import { releaseMediaOnUnmount } from "../../../../../core/hooks/releaseMedia";
 import { FileErrorIcon, VisibilityOnIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
 import { InlineSpinner } from "@vector-im/compound-web";
 
@@ -188,7 +190,7 @@ export function VideoBodyView({
     } = useViewModel(vm);
 
     const ownRef = useRef<HTMLVideoElement>(null);
-    const mergedVideoRef = useMergeRefs([ownRef, videoRef]);
+    const mergedVideoRef = useMergeRefs([ownRef, videoRef, releaseMediaOnUnmount]);
     usePlayOnlyWhileVisible(ownRef, !!autoPlay, state === VideoBodyViewState.READY);
 
     const rootClassName = classNames(className, styles.root);
